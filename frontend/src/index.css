@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Blinkit Design Tokens ─────────────────────────────────────────────────── */
+:root {
+  --bk-yellow:      #F8CB46;
+  --bk-yellow-dark: #E6B800;
+  --bk-green:       #0C831F;
+  --bk-green-light: #E8F5E9;
+  --bk-bg:          #F2F2F2;
+  --bk-surface:     #FFFFFF;
+  --bk-surface2:    #F7F7F7;
+  --bk-border:      #E8E8E8;
+  --bk-text:        #1C1C1C;
+  --bk-text2:       #666666;
+  --bk-text3:       #999999;
+}
+
+html.dark {
+  --bk-bg:          #1C1C1C;
+  --bk-surface:     #2A2A2A;
+  --bk-surface2:    #333333;
+  --bk-border:      #3A3A3A;
+  --bk-text:        #FFFFFF;
+  --bk-text2:       #AAAAAA;
+  --bk-text3:       #666666;
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--bk-bg);
+  color: var(--bk-text);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* ── Blinkit utility classes ────────────────────────────────────────────────── */
+.bk-bg        { background-color: var(--bk-bg); }
+.bk-surface   { background-color: var(--bk-surface); }
+.bk-surface2  { background-color: var(--bk-surface2); }
+.bk-border    { border-color: var(--bk-border); }
+.bk-text      { color: var(--bk-text); }
+.bk-text2     { color: var(--bk-text2); }
+.bk-text3     { color: var(--bk-text3); }
+.bk-yellow    { background-color: var(--bk-yellow); }
+.bk-green     { background-color: var(--bk-green); }
+
+/* ── Blinkit Add button ─────────────────────────────────────────────────────── */
+.bk-add-btn {
+  border: 2px solid var(--bk-green);
+  color: var(--bk-green);
+  background: var(--bk-surface);
+  font-weight: 800;
+  border-radius: 8px;
+  transition: all 0.15s;
+}
+.bk-add-btn:hover { background: var(--bk-green-light); }
+
+.bk-qty-ctrl {
+  background: var(--bk-green);
+  color: white;
+  border-radius: 8px;
+}
+
+/* ── Scrollbar hide ─────────────────────────────────────────────────────────── */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Fade in ────────────────────────────────────────────────────────────────── */
+@keyframes fadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+.animate-fade-in { animation: fadeIn 0.2s ease-out both; }
+
+/* ── Dark mode Tailwind overrides ──────────────────────────────────────────── */
+html.dark .bg-white       { background-color: #2A2A2A !important; }
+html.dark .bg-gray-50     { background-color: #1C1C1C !important; }
+html.dark .bg-gray-100    { background-color: #2A2A2A !important; }
+html.dark .bg-gray-200    { background-color: #3A3A3A !important; }
+html.dark .border-gray-100,
+html.dark .border-gray-200 { border-color: #3A3A3A !important; }
+html.dark .text-gray-900  { color: #FFFFFF !important; }
+html.dark .text-gray-800  { color: #F0F0F0 !important; }
+html.dark .text-gray-700  { color: #DDDDDD !important; }
+html.dark .text-gray-600  { color: #AAAAAA !important; }
+html.dark .text-gray-500  { color: #888888 !important; }
+html.dark .text-gray-400  { color: #666666 !important; }
+html.dark .shadow-sm,
+html.dark .shadow          { box-shadow: 0 1px 4px rgba(0,0,0,0.5) !important; }
+
+/* ── Additional dark mode overrides ────────────────────────────────────────── */
+html.dark .text-black         { color: #FFFFFF !important; }
+html.dark .text-gray-900      { color: #F9F9F9 !important; }
+html.dark .text-gray-800      { color: #F0F0F0 !important; }
+html.dark .text-gray-700      { color: #DDDDDD !important; }
+html.dark .text-gray-600      { color: #BBBBBB !important; }
+html.dark .text-gray-500      { color: #999999 !important; }
+html.dark .text-gray-400      { color: #777777 !important; }
+html.dark .bg-white           { background-color: #2A2A2A !important; color: #F0F0F0; }
+html.dark .bg-gray-50         { background-color: #1C1C1C !important; }
+html.dark .bg-gray-100        { background-color: #2A2A2A !important; }
+html.dark .bg-gray-200        { background-color: #3A3A3A !important; }
+html.dark .bg-gray-800        { background-color: #111111 !important; }
+html.dark .border-gray-100,
+html.dark .border-gray-200,
+html.dark .border-gray-300    { border-color: #3A3A3A !important; }
+html.dark .shadow-\[4px_4px_0px_\#e2e8f0\] { box-shadow: 4px 4px 0px #333 !important; }
+html.dark input, html.dark select, html.dark textarea {
+  background-color: #2A2A2A !important;
+  color: #F0F0F0 !important;
+  border-color: #3A3A3A !important;
+}
+html.dark input::placeholder   { color: #666666 !important; }
+html.dark .bg-blue-50          { background-color: #1a2535 !important; }
+html.dark .bg-green-50         { background-color: #0d1f12 !important; }
+html.dark .bg-red-50           { background-color: #2a1010 !important; }
+html.dark .bg-yellow-50        { background-color: #2a2210 !important; }
+html.dark .text-blue-600       { color: #60A5FA !important; }
+html.dark .text-green-600      { color: #4ADE80 !important; }
+html.dark .text-red-600        { color: #F87171 !important; }
+html.dark .text-green-800      { color: #86EFAC !important; }
+html.dark .text-red-700        { color: #FCA5A5 !important; }
+
+/* ── Order slip dark mode (print cards) ────────────────────────────────────── */
+html.dark .pickup-slip         { background-color: #2A2A2A !important; }
+
+/* ── Thermal sticker print styles ────────────────────────────────────────────
+   Targets small portable Bluetooth thermal printers (58mm / 80mm rolls).
+   Paper width: 58mm → ~220px at 96dpi. We set page size to match.
+   Works with: MUNBYN, Phomemo, Peripage, HPRT, Xprinter etc.
+   On Android Chrome: tap Print → select your Bluetooth printer.
+   On iOS: tap Share → Print → select AirPrint or BT printer.
+────────────────────────────────────────────────────────────────────────────── */
+@media print {
+  /* Hide EVERYTHING except the active slip */
+  body > * { display: none !important; }
+  #thermal-slip-root { display: block !important; }
+
+  /* Page setup for 58mm thermal roll */
+  @page {
+    size: 58mm auto;
+    margin: 2mm 1mm;
+  }
+
+  /* Slip layout */
+  .thermal-slip {
+    width: 56mm !important;
+    font-family: 'Courier New', Courier, monospace !important;
+    font-size: 9pt !important;
+    color: #000 !important;
+    background: #fff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  /* Header strip */
+  .thermal-slip .slip-header {
+    background: #000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    color: #fff !important;
+    padding: 3mm 2mm !important;
+    text-align: center;
+  }
+
+  /* Dotted separator */
+  .thermal-slip .slip-divider {
+    border-top: 1px dashed #000 !important;
+    margin: 1mm 0 !important;
+  }
+
+  /* Item rows */
+  .thermal-slip .slip-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5mm 0 !important;
+    border-bottom: 1px dotted #ccc !important;
+    font-size: 9pt !important;
+  }
+
+  /* Total row */
+  .thermal-slip .slip-total {
+    border-top: 2px solid #000 !important;
+    font-weight: bold !important;
+    font-size: 11pt !important;
+    display: flex;
+    justify-content: space-between;
+    padding-top: 1mm !important;
+    margin-top: 1mm !important;
+  }
+
+  /* Force black on everything */
+  .thermal-slip * {
+    color: #000 !important;
+    background: transparent !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .thermal-slip .slip-header * { color: #fff !important; }
+  .thermal-slip .slip-header { background: #000 !important; }
+}
